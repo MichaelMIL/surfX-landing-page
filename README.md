@@ -8,7 +8,8 @@ A single static page that collects waitlist signups into a Google Sheet. It has 
 | --- | --- |
 | `index.html` | The landing page. Settings are at the top of the `<script>` near the end |
 | `beach.webp` | The aerial view of the break behind the hero and the ride replay (the ride tracks are drawn on top in the page, so they stay sharp) |
-| `mount-seq/` | 60 frames of the SurfX Mount concept render, played as you scroll through the Mount section. Upload the whole folder |
+| `mount-seq/` | 120 frames of the SurfX Mount concept render, played as you scroll through the Mount section. Upload the whole folder |
+| `js/lenis.min.js` | Lenis smooth scrolling (MIT licence), self-hosted. It eases mouse-wheel and trackpad scrolling on desktop; phones keep their native scrolling, and visitors who ask for reduced motion get none |
 | `core-solid.jpg`, `core-xray.jpg` | The two Core concept renders the scroll cutaway blends between |
 | `mount-hero.jpg`, `core-cutaway.jpg` | Still concept renders, used by the ads |
 | `privacy.html` | The privacy note linked from the forms |
@@ -61,7 +62,7 @@ Visitors who turn on "reduce motion" in their system settings get a static page 
 
 ## Edit before launch
 
-- **Concept renders:** the Mount and Core images and the 60-frame orbit are invented designs, labelled "Concept render" on the page. Swap in your real product as soon as you can. The render scene (three.js) can be re-run with a CAD model of the real unit.
+- **Concept renders:** the Mount and Core images and the 120-frame orbit are invented designs, labelled "Concept render" on the page. Swap in your real product as soon as you can. The render scene (three.js) can be re-run with a CAD model of the real unit.
 - **Example data:** the ride replay, the session numbers, the charts and the waves table all use one made-up session (14 waves, ride 7 is 142 m in 24 s at 31.4 km/h), labelled as example data. The numbers live in the `WAVES`, `SPEED`, `GF`, `SPLIT` and `WEEKS` arrays at the top of the script. Swap in a real session export when you have one.
 - **Tech specs section:** shows the components and a schematic cross-section. If you plan to file a patent, check that this level of detail is OK to publish first, or cut the section down to the spec table.
 - **Footer:** "Designed and built in Israel" is easy to change.
