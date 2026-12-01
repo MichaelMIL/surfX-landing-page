@@ -1,14 +1,28 @@
-# SurfX design system, version C: "Riptide"
+# SurfX design system, version C: "Riptide" (reworked)
 
-Version C has no photos and no renders. Every picture is drawn in code from the example session, so the art is the data: a session clock, the anatomy of one ride, a ticket for every wave and a flat map of the break. The colours are a poster palette: electric ultramarine, foam white, deep ink and hot coral.
+Version C tells the story with simulations. It opens on a live 3D wave drawn in lines, with a board carving the face and leaving a coral GPS trail behind it. Then come the scroll-driven product orbit, the Core cutaway, a ride replay where the board turns and leans on the map with live attitude gauges, the anatomy of one ride, the session as a clock with a ticket for every wave, and the exploded view of the unit. The colours are deep ultramarine bands with foam white, ink and hot coral.
 
-The direction was chosen to be unlike versions A (dark instrument) and B (daylight chart). It was not compared against a library of reference sites.
+The direction was chosen to differ from versions A (dark graphite instrument) and B (daylight chart). It was not compared against a library of reference sites.
+
+## Simulations
+
+| Simulation | How it works |
+| --- | --- |
+| Live wave (hero) | three.js (MIT, self-hosted). The water is a height function shared by the GLSL and JS code, drawn as profile lines over a solid surface, with whitewater particles on the lip. The board follows a carving path, sits on the surface normal and banks into each turn. The trail is a fading ribbon. The camera follows scroll and the pointer. Rendering stops when the hero is off screen or the tab is hidden. With reduced motion you get one still frame. If WebGL isn't available, the still `hero-c.webp` stays. |
+| Product orbit | 120 frames (`mount-seq-c/`, tinted to the deep blue), scrubbed by scroll with neighbouring frames cross-faded |
+| Core cutaway | A lens built from composited transforms opens on scroll |
+| Ride replay | Pinned and scrubbed by scroll. A board icon follows the track and points along it. Rail angle = atan(speed × turn rate / g). The heading compass, g-force bar, speed, distance and turns update live, with a chart playhead below |
+| Wrist vs board | Two traces of one ride, labelled as an illustration |
+| Session clock, wave tickets, ride anatomy | SVG drawn from the example data. They draw in as they enter the screen |
+| Exploded view | The unit's layers separate as you scroll |
 
 ## Color
 
 | Token | Value | Role |
 | --- | --- | --- |
-| `--blue` | `#2330d0` | Ultramarine. Hero and feature bands; also a data colour on foam |
+| `--deep` | `#0b0e3b` | Deep ultramarine. Hero, product, cutaway and replay bands (it matches the tinted product frames) |
+| `--panel` (dark) | `#121650` | The replay screen |
+| `--blue` | `#2330d0` | Ultramarine. A data colour on foam, and the glow in the hero |
 | `--foam` | `#eef1ff` | Light bands |
 | `--white` | `#ffffff` | Panels on foam, the board illustration |
 | `--ink` | `#0b0d2a` | Text on foam (16.9:1); the footer |
@@ -38,20 +52,10 @@ Data colours on foam (`#2330d0`, `#e0452f`, `#0f8f80`) pass the colour-vision va
 
 ## Shape and layout
 
-- Corners are rounded 14px on panels and tickets and fully round (pill) on buttons. The rounded, poster feel is a deliberate change from the square A and B.
-- Graphic offset shadows (solid ink, 6px down and right) on the board illustration and the shaper panel only. No soft grey shadows.
-- 12-column grid, 1320px wide. Sections alternate ultramarine and foam. Layouts vary: a centered clock hero, a full-width infographic, a split comparison, a full-bleed illustration, a horizontal strip.
-
-## Art
-
-- **Session clock:** 14 bars around a 125-minute dial, bar length = top speed, coral for ride 7, minute ticks every 15 minutes.
-- **Ride anatomy:** ride 7's speed through 24 s as one thick line, with labels for paddling, pop-up, turns, top speed and kick-out.
-- **Board illustration:** the board from above, flat, with the Mount on the deck and Core's outline inside the foam.
-- **Wave tickets:** one rounded ticket per wave with its speed shape, top speed, distance and turns.
-- **Flat map:** sand, water and foam lines as flat shapes, with the ride in coral and a moving marker.
-
-All example data is labelled as example data.
+- Corners are rounded 18px on panels, the replay screen and tickets, and fully round (pill) on buttons. That softer shape is a deliberate change from the square A and B.
+- A graphic offset shadow (solid ink, 6px down and right) on the shaper panel only. No soft grey shadows.
+- 12-column grid, 1320px wide. Deep-blue simulation bands alternate with white and foam reading bands, and the page ends on a coral band.
 
 ## Motion
 
-Same engine as the other versions (eased scrolling, headlines rising line by line, reduced motion respected). One load moment: the clock's bars grow out from the centre in time order.
+Same scroll engine as the other versions: eased scrolling, layout read only on resize, headlines rising line by line, and reduced motion respected throughout.

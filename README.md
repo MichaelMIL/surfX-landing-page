@@ -9,7 +9,9 @@ A single static page that collects waitlist signups into a Google Sheet. It has 
 | `index.html` | The landing page. Settings are at the top of the `<script>` near the end |
 | `DESIGN.md` | The design system: colours and their roles, type scale, spacing, components and motion rules. New sections should follow it |
 | `theme-b.html`, `DESIGN-b.md`, `mount-seq-b/` | Version B, "Chart": the same page in a light nautical-chart theme, its design notes, and the product frames tinted for it. Not indexed by search engines |
-| `theme-c.html`, `DESIGN-c.md`, `fonts/bricolage.woff2` | Version C, "Riptide": a poster version where every graphic is drawn in code from the example session, its design notes, and its headline font (Bricolage Grotesque, SIL Open Font License). Not indexed by search engines |
+| `theme-c.html`, `DESIGN-c.md` | Version C, "Riptide": a simulation-led version with a live 3D wave hero, product orbit, Core cutaway, a ride replay with board attitude gauges, session clock and wave tickets. Not indexed by search engines |
+| `js/wave-sim.js`, `js/three.module.min.js`, `hero-c.webp` | The live 3D wave for version C, three.js (MIT licence, see `js/THREE-LICENSE.txt`), and the still image shown before it starts or when WebGL isn't available |
+| `mount-seq-c/`, `fonts/bricolage.woff2` | Product frames tinted for version C, and its headline font (Bricolage Grotesque, SIL Open Font License) |
 | `versions.html`, `versions/` | A page for choosing between version A (`index.html`), version B and version C, with preview images. Not linked from the site |
 | `beach.webp` | The aerial view of the break behind the hero and the ride replay (the ride tracks are drawn on top in the page, so they stay sharp) |
 | `mount-seq/` | 120 frames of the SurfX Mount concept render, played as you scroll through the Mount section. Upload the whole folder |
