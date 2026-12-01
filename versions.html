@@ -18,7 +18,8 @@ header{padding:28px 0 0}
 .intro{padding:clamp(48px,7vw,96px) 0 clamp(32px,4vw,48px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
 h1{grid-column:1/span 7;margin:0;font-size:clamp(40px,5.4vw,80px);font-weight:720;font-stretch:80%;letter-spacing:-.03em;line-height:.95;text-wrap:balance}
 .intro p{grid-column:8/span 5;margin:0;color:var(--ink2);text-wrap:pretty}
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,40px);padding-bottom:clamp(64px,8vw,120px)}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px);padding-bottom:clamp(64px,8vw,120px)}
+@media (max-width:1100px){.pick{grid-template-columns:1fr 1fr}}
 .opt{display:flex;flex-direction:column}
 .shot{display:block;border:1px solid var(--line);overflow:hidden;background:#fff;border-radius:2px}
 .shot img{display:block;width:100%;height:auto;transition:transform .6s var(--ease)}
@@ -27,6 +28,9 @@ h1{grid-column:1/span 7;margin:0;font-size:clamp(40px,5.4vw,80px);font-weight:72
 .meta{border-top:2px solid var(--ink);margin-top:20px;padding-top:16px;display:flex;flex-direction:column;flex:1}
 .opt.b .meta{border-top-color:#cc1f63}
 .opt.a .meta{border-top-color:#f26b2a}
+.opt.c .meta{border-top-color:#2330d0}
+.opt.c .btn{background:#ff6a55;color:#0b0d2a;border-radius:999px}
+@media (hover:hover){.opt.c .btn:hover{background:#ff8270}}
 h2{margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:680;letter-spacing:-.02em;line-height:1.1}
 h2 span{color:var(--ink2);font-weight:500}
 .meta p{color:var(--ink2);margin:10px 0 20px;max-width:52ch}
@@ -55,15 +59,15 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
 <main class="wrap">
   <div class="intro">
     <h1>Pick a SurfX landing page</h1>
-    <p>Two designs with the same content, the same signup form and the same waitlist. Open each one on your phone and on a laptop, scroll all the way down, then choose.</p>
+    <p>Three designs with the same product story, the same signup form and the same waitlist. Open each one on your phone and on a laptop, scroll all the way down, then choose.</p>
   </div>
   <div class="pick">
     <section class="opt a" aria-labelledby="ha">
       <a class="shot" href="index.html" aria-label="Open version A"><img src="versions/a.jpg" alt="Version A on a laptop and a phone: dark aerial hero with large condensed headline and a ride readout" width="1300" height="800"></a>
       <div class="meta">
         <h2 id="ha">Version A <span>Instrument</span></h2>
-        <p>A dark sports-instrument look: heavy condensed headlines, signal orange and a full-screen aerial of the break with an example ride readout.</p>
-        <div class="row"><a class="btn" href="index.html">Open version A</a><a class="quiet" href="https://github.com/MichaelMIL/surfX-landing-page/blob/main/DESIGN.md">Design notes</a><span class="tag">At the main link now</span></div>
+        <p>A dark sports-instrument look: heavy condensed headlines, signal orange and a full-screen aerial of the break with an example ride readout. This is the page at the main link now.</p>
+        <div class="row"><a class="btn" href="index.html">Open version A</a><a class="quiet" href="https://github.com/MichaelMIL/surfX-landing-page/blob/main/DESIGN.md">Design notes</a></div>
       </div>
     </section>
     <section class="opt b" aria-labelledby="hb">
@@ -74,8 +78,16 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
         <div class="row"><a class="btn" href="theme-b.html">Open version B</a><a class="quiet" href="https://github.com/MichaelMIL/surfX-landing-page/blob/main/DESIGN-b.md">Design notes</a></div>
       </div>
     </section>
+    <section class="opt c" aria-labelledby="hc">
+      <a class="shot" href="theme-c.html" aria-label="Open version C"><img src="versions/c.jpg" alt="Version C on a laptop and a phone: ultramarine hero with a session clock drawn from 14 waves" width="1300" height="800"></a>
+      <div class="meta">
+        <h2 id="hc">Version C <span>Riptide</span></h2>
+        <p>A poster look with no photos or renders. Every graphic is drawn from the ride data: a session clock, the anatomy of one ride, a ticket for every wave, a flat board illustration and a map of the break.</p>
+        <div class="row"><a class="btn" href="theme-c.html">Open version C</a><a class="quiet" href="https://github.com/MichaelMIL/surfX-landing-page/blob/main/DESIGN-c.md">Design notes</a></div>
+      </div>
+    </section>
   </div>
 </main>
-<footer class="wrap">This page isn’t linked from the site, and search engines are asked not to list it or version B.</footer>
+<footer class="wrap">This page isn’t linked from the site, and search engines are asked not to list it or versions B and C.</footer>
 </body>
 </html>

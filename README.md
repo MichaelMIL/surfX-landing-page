@@ -9,7 +9,8 @@ A single static page that collects waitlist signups into a Google Sheet. It has 
 | `index.html` | The landing page. Settings are at the top of the `<script>` near the end |
 | `DESIGN.md` | The design system: colours and their roles, type scale, spacing, components and motion rules. New sections should follow it |
 | `theme-b.html`, `DESIGN-b.md`, `mount-seq-b/` | Version B, "Chart": the same page in a light nautical-chart theme, its design notes, and the product frames tinted for it. Not indexed by search engines |
-| `versions.html`, `versions/` | A page for choosing between version A (`index.html`) and version B, with preview images. Not linked from the site |
+| `theme-c.html`, `DESIGN-c.md`, `fonts/bricolage.woff2` | Version C, "Riptide": a poster version where every graphic is drawn in code from the example session, its design notes, and its headline font (Bricolage Grotesque, SIL Open Font License). Not indexed by search engines |
+| `versions.html`, `versions/` | A page for choosing between version A (`index.html`), version B and version C, with preview images. Not linked from the site |
 | `beach.webp` | The aerial view of the break behind the hero and the ride replay (the ride tracks are drawn on top in the page, so they stay sharp) |
 | `mount-seq/` | 120 frames of the SurfX Mount concept render, played as you scroll through the Mount section. Upload the whole folder |
 | `js/lenis.min.js` | Lenis smooth scrolling (MIT licence), self-hosted. It eases mouse-wheel and trackpad scrolling on desktop; phones keep their native scrolling, and visitors who ask for reduced motion get none |
@@ -24,7 +25,7 @@ A single static page that collects waitlist signups into a Google Sheet. It has 
 
 ## Two versions
 
-Signups from both versions go to the same Sheet. The `Page` column shows which one each person used: the main path for version A, `theme-b.html` for version B. To make version B the main page, rename it to `index.html` (keep the old one as `theme-a.html`) and change its `mount-seq-b/` frames path only if you also rename that folder.
+Signups from both versions go to the same Sheet. The `Page` column shows which one each person used: the main path for version A, `theme-b.html` for version B, `theme-c.html` for version C. To make version B the main page, rename it to `index.html` (keep the old one as `theme-a.html`) and change its `mount-seq-b/` frames path only if you also rename that folder.
 
 ## Publish on GitHub Pages
 
