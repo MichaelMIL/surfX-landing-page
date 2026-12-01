@@ -18,8 +18,10 @@ header{padding:28px 0 0}
 .intro{padding:clamp(48px,7vw,96px) 0 clamp(32px,4vw,48px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
 h1{grid-column:1/span 7;margin:0;font-size:clamp(40px,5.4vw,80px);font-weight:720;font-stretch:80%;letter-spacing:-.03em;line-height:.95;text-wrap:balance}
 .intro p{grid-column:8/span 5;margin:0;color:var(--ink2);text-wrap:pretty}
-.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px);padding-bottom:clamp(64px,8vw,120px)}
-@media (max-width:1100px){.pick{grid-template-columns:1fr 1fr}}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,56px) clamp(24px,3vw,40px);padding-bottom:clamp(64px,8vw,120px)}
+.opt.d .meta{border-top-color:#f5c518}
+.opt.d .btn{background:#0f2b25;color:#f5c518}
+@media (hover:hover){.opt.d .btn:hover{background:#174034}}
 .opt{display:flex;flex-direction:column}
 .shot{display:block;border:1px solid var(--line);overflow:hidden;background:#fff;border-radius:2px}
 .shot img{display:block;width:100%;height:auto;transition:transform .6s var(--ease)}
@@ -59,7 +61,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
 <main class="wrap">
   <div class="intro">
     <h1>Pick a SurfX landing page</h1>
-    <p>Three designs with the same product story, the same signup form and the same waitlist. Open each one on your phone and on a laptop, scroll all the way down, then choose.</p>
+    <p>Four designs with the same product story, the same signup form and the same waitlist. Open each one on your phone and on a laptop, scroll all the way down, then choose.</p>
   </div>
   <div class="pick">
     <section class="opt a" aria-labelledby="ha">
@@ -86,8 +88,16 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
         <div class="row"><a class="btn" href="theme-c.html">Open version C</a><a class="quiet" href="https://github.com/MichaelMIL/surfX-landing-page/blob/main/DESIGN-c.md">Design notes</a></div>
       </div>
     </section>
+    <section class="opt d" aria-labelledby="hd">
+      <a class="shot" href="theme-d.html" aria-label="Open version D"><img src="versions/d.jpg" alt="Version D on a laptop and a phone: deep green hero with a serif headline and a 3D surfboard with live roll, pitch, yaw and load readouts" width="1300" height="800"></a>
+      <div class="meta">
+        <h2 id="hd">Version D <span>Kelp</span></h2>
+        <p>Calm and premium: kelp green, salt white, sun yellow and a serif headline. Its simulations show what the sensor feels: a 3D board banking through a ride, the whole session drawn from above, and the pop-up being detected.</p>
+        <div class="row"><a class="btn" href="theme-d.html">Open version D</a><a class="quiet" href="https://github.com/MichaelMIL/surfX-landing-page/blob/main/DESIGN-d.md">Design notes</a></div>
+      </div>
+    </section>
   </div>
 </main>
-<footer class="wrap">This page isn’t linked from the site, and search engines are asked not to list it or versions B and C.</footer>
+<footer class="wrap">This page isn’t linked from the site, and search engines are asked not to list it or versions B, C and D.</footer>
 </body>
 </html>

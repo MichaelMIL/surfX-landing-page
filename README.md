@@ -12,7 +12,9 @@ A single static page that collects waitlist signups into a Google Sheet. It has 
 | `theme-c.html`, `DESIGN-c.md` | Version C, "Riptide": a simulation-led version with a live 3D wave hero, product orbit, Core cutaway, a ride replay with board attitude gauges, session clock and wave tickets. Not indexed by search engines |
 | `js/wave-sim.js`, `js/three.module.min.js`, `hero-c.webp` | The live 3D wave for version C, three.js (MIT licence, see `js/THREE-LICENSE.txt`), and the still image shown before it starts or when WebGL isn't available |
 | `mount-seq-c/`, `fonts/bricolage.woff2` | Product frames tinted for version C, and its headline font (Bricolage Grotesque, SIL Open Font License) |
-| `versions.html`, `versions/` | A page for choosing between version A (`index.html`), version B and version C, with preview images. Not linked from the site |
+| `theme-d.html`, `DESIGN-d.md` | Version D, "Kelp": a 3D board that banks through ride 7 with live readouts, the whole session drawn from above, the pop-up detector, plus the product orbit, Core cutaway, replay and exploded view. Not indexed by search engines |
+| `js/board-sim.js`, `hero-d.webp`, `mount-seq-d/`, `fonts/gloock.woff2` | Version D's 3D board (uses three.js), its still image, product frames tinted kelp, and its headline font (Gloock, SIL Open Font License) |
+| `versions.html`, `versions/` | A page for choosing between version A (`index.html`) and versions B, C and D, with preview images. Not linked from the site |
 | `beach.webp` | The aerial view of the break behind the hero and the ride replay (the ride tracks are drawn on top in the page, so they stay sharp) |
 | `mount-seq/` | 120 frames of the SurfX Mount concept render, played as you scroll through the Mount section. Upload the whole folder |
 | `js/lenis.min.js` | Lenis smooth scrolling (MIT licence), self-hosted. It eases mouse-wheel and trackpad scrolling on desktop; phones keep their native scrolling, and visitors who ask for reduced motion get none |
@@ -27,7 +29,7 @@ A single static page that collects waitlist signups into a Google Sheet. It has 
 
 ## Two versions
 
-Signups from both versions go to the same Sheet. The `Page` column shows which one each person used: the main path for version A, `theme-b.html` for version B, `theme-c.html` for version C. To make version B the main page, rename it to `index.html` (keep the old one as `theme-a.html`) and change its `mount-seq-b/` frames path only if you also rename that folder.
+Signups from both versions go to the same Sheet. The `Page` column shows which one each person used: the main path for version A, `theme-b.html` for version B, `theme-c.html` for version C, `theme-d.html` for version D. To make version B the main page, rename it to `index.html` (keep the old one as `theme-a.html`) and change its `mount-seq-b/` frames path only if you also rename that folder.
 
 ## Publish on GitHub Pages
 
