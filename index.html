@@ -16,7 +16,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="beach.webp" fetchpriority="high">
 <style>
-/* VOICE: a sports-instrument brand. Short, specific sentences; no hype.
+/* Design tokens and rules: see DESIGN.md.
+   VOICE: a sports-instrument brand. Short, specific sentences; no hype.
    IDEA: an editorial product film you scroll through: aerial of the break, the product turning in the studio, the cutaway, then the data.
    PICTURE: aerial with GPS tracks (parallax), a 60-frame orbit of SurfX Mount scrubbed by scroll, a cutaway reveal of Core, a pinned ride replay.
    COLOUR and TYPE: graphite and white bands, sea and sand from the photography, signal orange used sparingly. Archivo semi-condensed for display, tabular figures.
@@ -36,13 +37,15 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-stopped{overflow:clip}
 .lenis.lenis-smooth iframe{pointer-events:none}
 body{margin:0;font:400 17px/1.6 "Archivo",system-ui,sans-serif;color:#0e1418;background:#0e1418;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-.light{--fg:#0e1418;--fg2:#55636d;--fg3:#7b8891;--line:#dde2e5;--line2:#c6ced3;--field:#fff;background:#fff;color:var(--fg)}
-.grey{--fg:#0e1418;--fg2:#55636d;--fg3:#7b8891;--line:#d6dcdf;--line2:#c0c9ce;--field:#fff;background:#f2f3f3;color:var(--fg)}
-.dark{--fg:#edf1f3;--fg2:#9aa8b1;--fg3:#6e7f89;--line:#232e36;--line2:#34424c;--field:rgba(255,255,255,.06);background:#0e1418;color:var(--fg);color-scheme:dark}
-h1,h2,h3{margin:0;font-weight:620;font-stretch:80%;letter-spacing:-.032em;line-height:.98;text-wrap:balance}
-h1{font-size:clamp(54px,7.6vw,118px)}
-h2{font-size:clamp(38px,4.8vw,68px)}
-h3{font-size:24px;line-height:1.1;letter-spacing:-.02em}
+.light{--fg:#0e1418;--fg2:#55636d;--fg3:#5e6b74;--line:#dde2e5;--line2:#c6ced3;--field:#fff;--panel:#fff;--bg:#fff;background:var(--bg);color:var(--fg)}
+.grey{--fg:#0e1418;--fg2:#55636d;--fg3:#5e6b74;--line:#d6dcdf;--line2:#c0c9ce;--field:#fff;--panel:#fff;--bg:#f2f3f3;background:var(--bg);color:var(--fg)}
+.dark{--fg:#edf1f3;--fg2:#9aa8b1;--fg3:#81919b;--line:#232e36;--line2:#34424c;--field:rgba(255,255,255,.06);--panel:#11181d;--bg:#0e1418;background:var(--bg);color:var(--fg);color-scheme:dark}
+/* type: one family, hierarchy from width and weight. Display is heavy and condensed like an instrument face. */
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{font-weight:740;font-stretch:66%;letter-spacing:-.018em;line-height:.92}
+h1{font-size:clamp(64px,11vw,176px)}
+h2{font-size:clamp(44px,6.4vw,96px)}
+h3{font-size:24px;font-weight:640;font-stretch:85%;line-height:1.15;letter-spacing:-.012em}
 p{margin:0 0 14px;text-wrap:pretty}
 a{color:inherit;text-underline-offset:3px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--g)}
@@ -111,18 +114,54 @@ h2.rv.in .ln>span{transform:none}
 .hero .field,.final .field{color:#fff;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);backdrop-filter:blur(6px)}
 .hero .field::placeholder,.final .field::placeholder{color:rgba(255,255,255,.6)}
 .hero .note{font-size:13.5px;color:rgba(255,255,255,.62);margin:12px 0 0}
-.caption{position:absolute;z-index:2;right:var(--g);bottom:clamp(44px,6vw,80px);display:grid;grid-template-columns:auto auto;gap:4px 28px;font-size:13.5px;color:rgba(255,255,255,.72);border-top:1px solid rgba(255,255,255,.3);padding-top:12px;min-width:280px}
-.caption b{grid-column:1/-1;color:#fff;font-weight:600;font-size:14.5px}
-.caption span{font-variant-numeric:tabular-nums}
+/* hero readout: one example ride, read like the instrument */
+.readout{position:absolute;z-index:2;right:var(--g);bottom:clamp(44px,6vw,80px);width:min(400px,32vw);color:#fff;background:rgba(7,13,17,.8);border:1px solid rgba(255,255,255,.14);border-top:2px solid var(--accent);border-radius:2px}
+.readout .rh{display:flex;align-items:baseline;gap:12px;margin:0;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.66)}
+.readout .rh b{color:#fff;font-weight:600;font-size:14px}
+.readout .rh span:last-child{margin-left:auto}
+.readout dl{display:grid;grid-template-columns:1fr 1fr;margin:0}
+.readout dl div{padding:14px 18px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.readout dl div:nth-child(odd){border-right:1px solid rgba(255,255,255,.1)}
+.readout dl div:nth-child(n+3){border-bottom:0}
+.readout dt{font-size:13px;color:rgba(255,255,255,.66);margin-bottom:4px}
+.readout dd{margin:0;font-size:clamp(30px,2.8vw,42px);font-weight:600;font-stretch:72%;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.readout dd small{font-size:14px;font-weight:400;font-stretch:100%;color:rgba(255,255,255,.66);margin-left:5px}
 .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s cubic-bezier(.45,.05,.2,1) .9s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 
 /* statement: words fill in as you scroll */
-.statement h2{max-width:21ch;font-size:clamp(36px,4.4vw,62px)}
+.why .whyhead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
+.statement h2{grid-column:1/span 7;font-size:clamp(44px,5.6vw,84px);max-width:16ch}
+.why .whytext{grid-column:8/span 5}
+.why .whytext .lede{color:var(--fg);margin-bottom:16px}
+.why .whytext p:last-child{color:var(--fg2);margin:0}
+.vs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:clamp(64px,8vw,120px);padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--line)}
+.vs-a{grid-column:1/span 6}
+.vs-b{grid-column:7/span 6;padding-left:clamp(0px,2vw,32px)}
+.vs h3{font-size:clamp(32px,3.6vw,52px);font-weight:700;font-stretch:70%;line-height:.98;letter-spacing:-.015em;margin-bottom:18px}
+.vs-a>p{color:var(--fg2);max-width:54ch}
+.traces{margin:28px 0 0}
+.trace{border-top:1px solid var(--line);padding:12px 0 4px}
+.trace .th{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--fg2)}
+.trace .th b{font-weight:600;color:var(--fg)}
+.trace .fig{height:clamp(96px,10vw,128px)}
+.trace path.tr{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s var(--ease)}
+.traces.seen path.tr{stroke-dashoffset:0}
+.traces figcaption{border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.trace svg text{fill:var(--fg3);font-size:12px;font-family:Archivo,system-ui,sans-serif}
+.trace svg .zero{stroke:var(--line)}
+.trace svg .band{fill:var(--fg);fill-opacity:.035}
+.trace svg .mark{stroke:var(--fg3);stroke-dasharray:2 4}
+.trace svg .wr{stroke:var(--fg2)}
+.cmp{font-size:15.5px}
+.cmp th,.cmp td{text-align:left;white-space:normal;vertical-align:top;padding:14px 12px 14px 0}
+.cmp thead th{border-top:0;font-size:15px;font-weight:640;color:var(--fg);padding-top:14px;padding-bottom:12px;vertical-align:bottom}
+.cmp thead th.us{box-shadow:inset 0 2px 0 var(--accent)}
+.cmp thead th:first-child{width:30%}
+.cmp tbody th{font-weight:500;color:var(--fg);font-size:15px}
+.cmp tbody td{color:var(--fg2);width:35%;font-variant-numeric:normal}
+.cmp tbody td.us{color:var(--fg)}
 .js .statement h2 .w{opacity:.16}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:clamp(56px,7vw,100px);border-top:1px solid var(--line);padding-top:28px}
-.facts h3{font-size:20px;margin-bottom:8px}
-.facts p{color:var(--fg2);margin:0;font-size:16px}
 
 /* scrollytelling: Mount orbit */
 .scrolly{position:relative;height:340vh}
@@ -135,11 +174,11 @@ h2.rv.in .ln>span{transform:none}
 .mount .stage .small{position:absolute;right:var(--g);bottom:24px;z-index:2}
 .story{padding:0 var(--g) 0 max(var(--g),calc((100vw - var(--max))/2 + var(--g)));position:relative;z-index:2}
 .story .kicker{font-size:15px;color:var(--fg2);margin-bottom:18px;font-weight:500}
-.steps{position:relative;min-height:290px}
+.steps{position:relative;min-height:320px}
 .step{position:absolute;inset:0 0 auto;opacity:0;transform:translate3d(0,20px,0);transition:opacity .3s var(--ease),transform .45s var(--ease);pointer-events:none}
 .step.past{transform:translate3d(0,-12px,0)}
 .step.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .7s var(--ease) .14s,transform 1s var(--ease) .14s}
-.step h2{font-size:clamp(40px,4.6vw,66px);margin-bottom:20px}
+.step h2{font-size:clamp(44px,4.4vw,68px);margin-bottom:20px}
 .step p{color:var(--fg2);font-size:18px;max-width:38ch}
 .rail{display:flex;gap:6px;margin-top:28px;max-width:240px}
 .rail i{flex:1;height:2px;background:var(--line2);position:relative;overflow:hidden}
@@ -156,15 +195,19 @@ h2.rv.in .ln>span{transform:none}
 .core .ovl p{color:rgba(255,255,255,.78);max-width:44ch;font-size:clamp(17px,1.4vw,20px);margin-top:18px}
 .core .tag{position:absolute;left:0;top:0;z-index:2;font-size:14px;color:#fff;background:rgba(10,15,18,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);padding:8px 12px;border-radius:2px;opacity:0;transition:opacity .6s var(--ease);white-space:nowrap}
 .core .tag.on{opacity:1}
-.core .cap{position:absolute;right:var(--g);bottom:24px;z-index:2;color:rgba(14,20,24,.6)}
+.core .cap{position:absolute;right:var(--g);bottom:24px;z-index:2;color:rgba(14,20,24,.78)}
 
 .coreinfo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
-.coreinfo .a{grid-column:1/span 5}
-.coreinfo .b{grid-column:7/span 6}
-.coreinfo ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.coreinfo .a{grid-column:1/span 6}
+.coreinfo .b{grid-column:8/span 5;align-self:end}
+.coreinfo .lede{margin:24px 0 28px}
+.coreinfo ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-width:520px}
 .coreinfo li{padding:14px 0;border-bottom:1px solid var(--line);font-size:16.5px}
-.shaper b{display:block;font-weight:600;margin:28px 0 12px}
+.shaperbox{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--fg);padding:clamp(24px,3vw,36px)}
+.shaperbox h3{margin-bottom:8px}
+.shaperbox>p{color:var(--fg2);font-size:16px;margin-bottom:20px}
 .shaper .row+.row{margin-top:8px}
+.shaper .btn{flex:1 1 auto}
 
 /* replay */
 .head2{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;margin-bottom:clamp(32px,4vw,52px)}
@@ -173,7 +216,7 @@ h2.rv.in .ln>span{transform:none}
 .replay.pinned{height:280vh;padding:0}
 .replay.pinned .pin{display:flex;flex-direction:column;justify-content:center;padding-top:64px}
 .replay.pinned .head2{margin-bottom:22px}
-.replay.pinned .head2 h2{font-size:clamp(36px,3.8vw,54px)}
+.replay.pinned .head2 h2{font-size:clamp(40px,4.6vw,68px)}
 .replay.pinned .imap{aspect-ratio:auto;height:auto;min-height:max(240px,calc(100vh - 500px))}
 .replay.pinned .ichart{height:clamp(110px,17vh,170px)}
 .replay.pinned .reads strong{font-size:min(clamp(28px,2.8vw,42px),4vh)}
@@ -197,7 +240,7 @@ h2.rv.in .ln>span{transform:none}
 .reads div{padding:12px 22px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
 .reads div:last-child{border-bottom:0}
 .reads span{font-size:13px;color:var(--fg2)}
-.reads strong{font-size:clamp(28px,2.8vw,42px);font-weight:560;font-stretch:80%;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.05}
+.reads strong{font-size:clamp(28px,2.8vw,42px);font-weight:600;font-stretch:72%;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.05}
 .reads small{font-size:14px;color:var(--fg2);margin-left:6px;font-weight:400;font-stretch:100%;word-spacing:.12em}
 .ichart{position:relative;height:220px;border-top:1px solid var(--line)}
 .ichart svg{position:absolute;inset:0;width:100%;height:100%}
@@ -210,7 +253,7 @@ h2.rv.in .ln>span{transform:none}
 .kpi div{padding:22px 20px 20px;border-left:1px solid var(--line)}
 .kpi div:first-child{border-left:0;padding-left:0}
 .kpi span{display:block;font-size:13px;color:var(--fg2);margin-bottom:6px}
-.kpi strong{font-size:clamp(34px,3.4vw,52px);font-weight:560;font-stretch:80%;font-variant-numeric:tabular-nums;letter-spacing:-.025em;line-height:1}
+.kpi strong{font-size:clamp(38px,4vw,60px);font-weight:600;font-stretch:72%;font-variant-numeric:tabular-nums;letter-spacing:-.025em;line-height:1}
 .kpi small{font-size:14px;color:var(--fg2);margin-left:5px}
 .charts{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 48px;margin-top:56px}
 .chart{position:relative}
@@ -267,6 +310,8 @@ tr.hl td{color:var(--accent)}
 .xsec{margin:40px 0 0}
 .xsec svg{display:block;width:100%;height:auto;overflow:visible}
 .xsec ol{margin:16px 0 0;padding-left:20px;color:var(--fg2);font-size:15px}
+.faqhead{position:sticky;top:104px;align-self:start}
+.faqhead p{color:var(--fg2);margin-top:20px;max-width:34ch}
 .faq details{border-top:1px solid var(--line)}
 .faq details:last-child{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;font-weight:560;font-size:19px;padding:20px 32px 20px 0;list-style:none;position:relative}
@@ -285,6 +330,7 @@ tr.hl td{color:var(--accent)}
 .final .media{position:absolute;inset:-12% 0;background:#06263a url(beach.webp) 70% 40%/cover no-repeat;will-change:transform;backface-visibility:hidden}
 .final::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,16,24,.9) 0%,rgba(5,16,24,.72) 45%,rgba(5,16,24,.35) 100%)}
 .final .wrap{position:relative;z-index:2}
+.final h2{font-size:clamp(56px,8.4vw,132px)}
 .final .lede{color:rgba(255,255,255,.8);margin:22px 0 30px}
 .final form{max-width:560px}
 
@@ -324,30 +370,41 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px
   .charts{grid-template-columns:minmax(0,1fr)}
   .chart.c8,.chart.c4{grid-column:1/-1}
 }
+@media (min-width:601px) and (max-width:1080px){
+  .hero .shade{background:linear-gradient(90deg,rgba(5,16,24,.9) 0%,rgba(5,16,24,.72) 48%,rgba(5,16,24,.15) 82%),linear-gradient(0deg,rgba(5,16,24,.85) 0%,rgba(5,16,24,0) 50%),linear-gradient(180deg,rgba(5,16,24,.55) 0%,rgba(5,16,24,0) 16%)}
+}
 @media (max-width:860px){
   .top nav{display:none}
   .top .btn{margin-left:auto}
-  .caption{display:none}
-  .head2,.specgrid,.coreinfo,footer .wrap{grid-template-columns:minmax(0,1fr)}
-  .head2 h2,.head2 .lede,.specgrid .l,.specgrid .r,.coreinfo .a,.coreinfo .b,footer .fl,footer nav{grid-column:1/-1}
+  .readout{display:none}
+  .head2,.specgrid,.coreinfo,footer .wrap,.why .whyhead,.vs{grid-template-columns:minmax(0,1fr)}
+  .head2 h2,.head2 .lede,.specgrid .l,.specgrid .r,.coreinfo .a,.coreinfo .b,footer .fl,footer nav,.statement h2,.why .whytext,.vs-a,.vs-b{grid-column:1/-1}
+  .why .whytext{margin-top:28px}
+  .vs-b{margin-top:40px;padding-left:0}
+  .faqhead{position:static}
+  .coreinfo .b{margin-top:40px}
   .igrid{grid-template-columns:minmax(0,1fr)}
   .imap{border-right:0;border-bottom:1px solid var(--line)}
   .reads{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
   .reads div{border-left:1px solid var(--line)}
   .reads div:nth-child(odd){border-left:0}
   .reads div:last-child{grid-column:1/-1;border-left:0}
-  .facts{grid-template-columns:minmax(0,1fr);gap:24px}
   .mount .pin{grid-template-columns:minmax(0,1fr);grid-template-rows:52% 48%;align-items:start}
   .mount .stage{grid-row:1}
   .mount .stage::before{inset:auto 0 0 0;width:auto;height:30%;background:linear-gradient(0deg,#0f1418,rgba(15,20,24,0))}
   .story{grid-row:2;padding:12px var(--g) 0}
   .steps{min-height:230px}
-  .step h2{font-size:clamp(34px,8vw,48px);margin-bottom:12px}
+  .step h2{font-size:clamp(40px,10vw,60px);margin-bottom:12px}
   .step p{font-size:16.5px}
   .rail{margin-top:8px}
 }
 @media (max-width:600px){
   body{font-size:16px}
+  .cmp thead tr,.cmp tbody tr{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+  .cmp thead th:first-child{display:none}
+  .cmp tbody th{grid-column:1/-1;padding:14px 0 2px;border-bottom:0}
+  .cmp tbody td{width:auto;padding:2px 0 14px;border-bottom:0}
+  .cmp tbody tr{border-bottom:1px solid var(--line)}
   .hero{min-height:100svh}
   .hero .shade{background:linear-gradient(0deg,rgba(5,16,24,.94) 0%,rgba(5,16,24,.8) 38%,rgba(5,16,24,0) 66%),linear-gradient(180deg,rgba(5,16,24,.6) 0%,rgba(5,16,24,0) 18%)}
   .hero .lede{margin:18px 0 24px}
@@ -384,7 +441,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23C9 9 14 26 19 14S27 7 29 6" fill="none" stroke="var(--accent)" stroke-width="3.4" stroke-linecap="round"/><circle cx="4" cy="23" r="3.2" fill="currentColor"/></svg>
       SurfX
     </a>
-    <nav aria-label="Sections"><a href="#product">Product</a><a href="#replay">Ride replay</a><a href="#session">Session data</a><a href="#specs">Tech specs</a><a href="#faq">FAQ</a></nav>
+    <nav aria-label="Sections"><a href="#why">Why SurfX</a><a href="#product">Product</a><a href="#replay">Ride replay</a><a href="#session">Session data</a><a href="#specs">Tech specs</a><a href="#faq">FAQ</a></nav>
     <a class="btn" href="#join">Join the waitlist</a>
   </div>
 </header>
@@ -419,16 +476,51 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px
       </form>
     </div>
   </div>
-  <div class="caption fade" aria-label="Example session, ride 7"><b>Ride 7, example session</b><span>142&nbsp;m in 24&nbsp;s</span><span>Top speed 31.4&nbsp;km/h</span><span>5 turns</span><span>Pop-up 0.8&nbsp;s</span></div>
+  <div class="readout fade" role="group" aria-label="Ride 7 from an example session">
+    <p class="rh"><b>Ride 7</b><span>Example session</span><span>24&nbsp;s</span></p>
+    <dl>
+      <div><dt>Top speed</dt><dd>31.4<small>km/h</small></dd></div>
+      <div><dt>Distance</dt><dd>142<small>m</small></dd></div>
+      <div><dt>Turns</dt><dd>5</dd></div>
+      <div><dt>Pop-up</dt><dd>0.8<small>s</small></dd></div>
+    </dl>
+  </div>
 </section>
 
-<section class="light sec statement" aria-labelledby="h-st">
+<section class="light sec statement why" id="why" aria-labelledby="h-st">
   <div class="wrap">
-    <h2 id="h-st">A watch guesses from your wrist. SurfX rides on the board, so it measures what the board actually does.</h2>
-    <div class="facts">
-      <div class="rv"><h3>GPS, 6-axis motion, barometer</h3><p>Position, speed, rotation and g-force, recorded together for every wave.</p></div>
-      <div class="rv" style="--d:.1s"><h3>Sealed, with wireless charging</h3><p>No ports and no buttons. It charges on a pad and starts recording when you paddle out.</p></div>
-      <div class="rv" style="--d:.2s"><h3>Syncs on the beach</h3><p>Over Bluetooth to your phone on the sand, or Wi-Fi at home while it charges.</p></div>
+    <div class="whyhead">
+      <h2 id="h-st">Most of a session is paddling and waiting. The rides are over in seconds.</h2>
+      <div class="whytext">
+        <p class="lede rv">You paddle in with a feeling, not facts. Unless a friend films from the beach, there’s no way to know how fast that wave was, how many turns you made or whether your pop-up is getting quicker.</p>
+        <p class="rv" style="--d:.1s">SurfX records every ride on its own, so you can see what you did and what’s improving, session after session. It’s built for surfers who want to see themselves get better, coaches and competitors who need numbers instead of impressions, and shapers who want to know how their boards really ride.</p>
+      </div>
+    </div>
+    <div class="vs">
+      <div class="vs-a">
+        <h3 class="rv">Why not a surf watch?</h3>
+        <p class="rv" style="--d:.1s">A watch is a good tracker, but it sits on your wrist. It feels every paddle stroke, duck dive and arm swing, and its GPS goes under the water with every stroke. SurfX rides on the board, so it measures the board itself: the line it draws, its speed, how far it turns, and the moment you stand up.</p>
+        <figure class="traces" id="traces">
+          <div class="trace"><div class="th"><b>On your wrist</b><span>Surf watch</span></div><div class="fig" data-k="wrist"></div></div>
+          <div class="trace"><div class="th"><b>On the board</b><span>SurfX</span></div><div class="fig" data-k="board"></div></div>
+          <figcaption class="small">Illustration of one ride as each sensor would feel it, not measured data.</figcaption>
+        </figure>
+      </div>
+      <div class="vs-b">
+        <table class="cmp">
+          <caption class="sr">How a surf watch and SurfX compare</caption>
+          <thead><tr><th scope="col"><span class="sr">What it measures</span></th><th scope="col">Surf watch</th><th scope="col" class="us">SurfX</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Waves, speed and distance</th><td>Yes</td><td class="us">Yes</td></tr>
+            <tr><th scope="row">Turns</th><td>Estimated from your arm, if at all</td><td class="us">Measured from how the board rotates</td></tr>
+            <tr><th scope="row">Pop-up time</th><td>Usually not measured</td><td class="us">Measured on every wave</td></tr>
+            <tr><th scope="row">GPS while paddling</th><td>Interrupted every time your wrist goes under</td><td class="us">Antenna stays on the deck</td></tr>
+            <tr><th scope="row">Something to wear</th><td>A watch on your wrist</td><td class="us">Nothing. It lives on or in the board</td></tr>
+            <tr><th scope="row">Board history</th><td>No</td><td class="us">Each Core board keeps its own</td></tr>
+            <tr><th scope="row">Heart rate</th><td>Yes</td><td class="us">No. Keep your watch for that</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </section>
@@ -465,12 +557,15 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px
 
 <section class="grey sec" aria-labelledby="h-core2">
   <div class="wrap coreinfo">
-    <div class="a"><h2 id="h-core2" class="rv">Every board keeps its own history.</h2></div>
-    <div class="b">
+    <div class="a">
+      <h2 id="h-core2" class="rv">Every board keeps its own history.</h2>
       <p class="lede rv" style="--d:.1s">Core is ordered with a new board from partner shapers. Because it lives inside the board, every session is tied to the board you rode, so you can compare your quiver over time.</p>
       <ul class="rv" style="--d:.2s"><li>Sealed inside the foam</li><li>Charges through the deck</li><li>Same sensors and app as Mount</li></ul>
+    </div>
+    <div class="b shaperbox">
+      <h3>Shapers and board brands</h3>
+      <p>Offer Core in your boards. Tell us who you are and we’ll get in touch.</p>
       <form class="signup shaper" data-type="shaper" novalidate>
-        <b>Are you a shaper or board brand?</b>
         <div class="row"><label class="sr" for="email3">Email</label><input class="field" id="email3" type="email" spellcheck="false" name="email" autocomplete="email" placeholder="Email" required></div>
         <div class="row"><label class="sr" for="brand3">Shop or brand</label><input class="field" id="brand3" type="text" name="brand" autocomplete="organization" placeholder="Shop or brand name"><button class="btn line" type="submit">Talk to us about Core</button></div>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -593,8 +688,9 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px
 
 <section class="light sec" id="faq" aria-labelledby="h-fq" style="padding-top:0">
   <div class="wrap specgrid">
-    <div class="l"><h2 id="h-fq" class="rv">Questions</h2></div>
+    <div class="l faqhead"><h2 id="h-fq" class="rv">Questions</h2></div>
     <div class="r faq">
+      <details><summary>Why not just use my watch?</summary><p>A watch measures your wrist, so paddling and arm movement get mixed into the data, and it can’t feel the board turn or the moment you stand up. SurfX measures the board itself. Keep the watch for heart rate. <a href="#why">See the comparison</a>.</p></details>
       <details><summary>When can I get one?</summary><p>The prototype is already being tested in the water. The waitlist hears first when SurfX launches, with early-bird pricing.</p></details>
       <details><summary>How much will it cost?</summary><p>We’re still setting the price. After you join, you can tell us what you’d expect to pay, and it directly shapes the final number.</p></details>
       <details><summary>Is it waterproof?</summary><p>Yes. The body is fully sealed and charges wirelessly, so there’s no port for water to get into.</p></details>
@@ -626,7 +722,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px
       <a class="logo" href="#" aria-label="SurfX home" translate="no"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23C9 9 14 26 19 14S27 7 29 6" fill="none" stroke="var(--accent)" stroke-width="3.4" stroke-linecap="round"/><circle cx="4" cy="23" r="3.2" fill="currentColor"/></svg>SurfX</a>
       <p>A GPS and motion sensor for surfboards. Designed and built in Israel.</p>
     </div>
-    <nav aria-label="Footer"><a href="#product">Product</a><a href="#specs">Tech specs</a><a href="#replay">Ride replay</a><a href="#faq">FAQ</a><a href="#session">Session data</a><a href="privacy.html">Privacy</a></nav>
+    <nav aria-label="Footer"><a href="#why">Why SurfX</a><a href="#session">Session data</a><a href="#product">Product</a><a href="#specs">Tech specs</a><a href="#replay">Ride replay</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a></nav>
     <div class="legal"><span>&copy; 2026 SurfX</span><span>All session data shown is an example. Product images are concept renders.</span></div>
   </div>
 </footer>
@@ -664,7 +760,7 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const easeIO = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 const easeOut = t => 1 - Math.pow(1 - t, 3);
 const observers = [];
-const ACC = '#f26b2a', CYAN = '#1fa8b8', FG3 = '#6e7f89', LINE = '#232e36';
+const ACC = '#f26b2a', CYAN = '#1fa8b8', FG3 = '#81919b', LINE = '#232e36';
 
 /* ---------- example session data ---------- */
 // n, start (min), ride time (s), distance (m), top speed (km/h), turns, pop-up (s)
@@ -731,7 +827,7 @@ onScroll(y => {
 });
 const navLinks = [...document.querySelectorAll('.top nav a')];
 const navObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-['product', 'replay', 'session', 'specs', 'faq'].forEach(id => navObs.observe($(id)));
+['why', 'product', 'replay', 'session', 'specs', 'faq'].forEach(id => navObs.observe($(id)));
 observers.push(navObs);
 
 /* in-page links glide with the same easing as the scroll. "Join the waitlist" goes to the nearest signup form. */
@@ -847,11 +943,11 @@ function drawF(f) {
   cx.globalAlpha = 1; drawnF = f;
 }
 loadFrame(0).then(() => { sizeCanvas(); drawF(fC); cv.classList.add('ok'); });
-const seqObs = new IntersectionObserver(es => {
-  if (!es.some(e => e.isIntersecting)) return;
-  loadAll(); document.querySelectorAll('.core img[loading=lazy]').forEach(im => { im.loading = 'eager'; });
-  seqObs.disconnect();
-}, { rootMargin: '150% 0px' });
+// frames load once the page is idle after first load (or earlier if you scroll close), so decoding never competes with scrolling
+let seqStarted = false;
+const startSeq = () => { if (seqStarted) return; seqStarted = true; loadAll(); document.querySelectorAll('.core img[loading=lazy]').forEach(im => { im.loading = 'eager'; }); seqObs.disconnect(); };
+const seqObs = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) startSeq(); }, { rootMargin: '150% 0px' });
+window.addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 0)))(startSeq, { timeout: 2000 }), 600));
 seqObs.observe(mount); observers.push(seqObs);
 const cvObs = new ResizeObserver(() => { sizeCanvas(); }); cvObs.observe(cv); observers.push(cvObs);
 const steps = [...mount.querySelectorAll('.step')], railBars = [...mount.querySelectorAll('.rail b')];
@@ -925,6 +1021,34 @@ function showTip(host, html, cX, cY) {
 }
 const hideTip = host => { const t = host.querySelector(':scope > .tip'); if (t) t.hidden = true; };
 const watch = (fig, draw) => { const ro = new ResizeObserver(() => draw(fig.clientWidth, fig.clientHeight)); ro.observe(fig); observers.push(ro); };
+
+/* why: one ride as a wrist sensor and a board sensor would feel it. An illustration, labelled as such on the page. */
+const rnd = (seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647)(11);
+const TN = 300, TT = 30, POP = 9.6, END = 27.4, TPK = [12.2, 15.2, 18.5, 21.7, 25.0];
+const gss = (t, c, w) => Math.exp(-((t - c) ** 2) / (2 * w * w));
+const TR = { wrist: [], board: [] };
+for (let i = 0; i <= TN; i++) {
+  const t = i / TN * TT, nz = () => rnd() - .5, stroke = Math.sin(t * 2 * Math.PI / 1.15);
+  const turns = TPK.reduce((a, c, k) => a + (k % 2 ? -1 : 1) * gss(t, c, .72), 0);
+  let w, b;
+  if (t < POP || t > END + .8) { w = stroke * .8 + nz() * .4; b = stroke * .06 + nz() * .05; }
+  else if (t < POP + .7) { const k = Math.sin((t - POP) / .7 * Math.PI); w = 1.35 * k + nz() * .35; b = .3 * k + nz() * .04; }
+  else { w = Math.sin(t * 3.1) * .45 + Math.sin(t * 7.3 + 1) * .32 + Math.sin(t * 1.7 + 2) * .25 + turns * .3 + nz() * .5; b = turns * .95 + nz() * .05; }
+  TR.wrist.push(clamp(w, -1.55, 1.55)); TR.board.push(b);
+}
+document.querySelectorAll('#traces .fig').forEach(fig => {
+  const k = fig.dataset.k, arr = TR[k], board = k === 'board';
+  watch(fig, (W, H) => {
+    const x = t => 2 + t / TT * (W - 4), y = v => H / 2 - v / 1.7 * (H / 2 - 14);
+    const d = arr.map((v, i) => `${i ? 'L' : 'M'}${x(i / TN * TT).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+    let g = `<rect class="band" x="${x(0)}" y="0" width="${(x(POP) - x(0)).toFixed(1)}" height="${H}"/><line class="zero" x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}"/>`;
+    g += `<line class="mark" x1="${x(POP)}" x2="${x(POP)}" y1="0" y2="${H}"/><text x="8" y="${H - 6}">Paddling</text><text x="${(x(POP) + 8).toFixed(1)}" y="${H - 6}">Riding</text>`;
+    if (board) g += `<text x="${(x(POP) - 6).toFixed(1)}" y="14" text-anchor="end">Pop-up</text>`;
+    if (board) g += TPK.map((c, i) => `<text x="${x(c).toFixed(1)}" y="${(i % 2 ? y(-.95) + 15 : y(.95) - 6).toFixed(1)}" text-anchor="middle">T${i + 1}</text>`).join('');
+    g += `<path class="tr ${board ? '' : 'wr'}" pathLength="1" d="${d}" fill="none" ${board ? `stroke="${ACC}" stroke-width="2"` : 'stroke-width="1.4"'} stroke-linejoin="round"/>`;
+    fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${board ? 'Board rotation: small rocking while paddling, then five clear turns' : 'Wrist rotation: strong paddling strokes, then arm movement that hides the turns'}">${g}</svg>`;
+  });
+});
 
 /* ---------- replay instrument: pinned and scrubbed by scroll on large screens ---------- */
 const replaySec = $('replay'), ride = $('ride7'), dot = $('dot'), L = ride.getTotalLength();
@@ -1016,8 +1140,8 @@ function countUp(el) {
 const kpiObs = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { if (!reduce) document.querySelectorAll('#kpi strong').forEach(countUp); kpiObs.disconnect(); } }, { threshold: .5 });
 kpiObs.observe($('kpi')); observers.push(kpiObs);
 const seenObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); seenObs.unobserve(e.target); if (e.target.id === 'chartSplit') growSplit(); } }), { threshold: .35 });
-['chartWaves', 'chartSplit', 'chartMinis'].forEach(id => seenObs.observe($(id))); observers.push(seenObs);
-if (reduce) ['chartWaves', 'chartSplit', 'chartMinis'].forEach(id => $(id).classList.add('seen'));
+['chartWaves', 'chartSplit', 'chartMinis', 'traces'].forEach(id => seenObs.observe($(id))); observers.push(seenObs);
+if (reduce) ['chartWaves', 'chartSplit', 'chartMinis', 'traces'].forEach(id => $(id).classList.add('seen'));
 
 const figW = $('c-waves'), hostW = figW.parentElement;
 watch(figW, (W, H) => {
