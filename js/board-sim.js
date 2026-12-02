@@ -12,11 +12,13 @@ export function startBoard(canvas, opts = {}) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-  const C = { deck: '#f4f2ea', rail: '#d9dccf', fin: '#163c33', pad: '#1d2a26', puck: '#18201d', sun: opts.accent || '#f5c518', sea: opts.sea || '#38a9d6', grid: '#2e5a4f' };
+  // colours and lights can be themed per version (opts.palette)
+  const C = Object.assign({ deck: '#f4f2ea', rail: '#d9dccf', fin: '#163c33', pad: '#1d2a26', puck: '#18201d', sun: opts.accent || '#f5c518', sea: opts.sea || '#38a9d6', grid: '#2e5a4f',
+    sky: '#e9f4ef', ground: '#0f2b25', key: '#fff4dc', rim: '#9fe3d0', shadow: '#06140f', stringer: '#b9a888' }, opts.palette || {});
 
-  scene.add(new THREE.HemisphereLight('#e9f4ef', '#0f2b25', 1.25));
-  const key = new THREE.DirectionalLight('#fff4dc', 2.2); key.position.set(3, 6, 4); scene.add(key);
-  const rim = new THREE.DirectionalLight('#9fe3d0', 1.2); rim.position.set(-5, 2, -4); scene.add(rim);
+  scene.add(new THREE.HemisphereLight(C.sky, C.ground, 1.25));
+  const key = new THREE.DirectionalLight(C.key, 2.2); key.position.set(3, 6, 4); scene.add(key);
+  const rim = new THREE.DirectionalLight(C.rim, opts.palette && opts.palette.rimIntensity || 1.2); rim.position.set(-5, 2, -4); scene.add(rim);
 
   // board: outline extruded with a bevel, then bent for rocker (nose kicks up more than the tail)
   const L = 2.4, W = 0.62;
@@ -43,7 +45,7 @@ export function startBoard(canvas, opts = {}) {
   const body = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: C.deck, roughness: 0.42, metalness: 0.02 }));
   board.add(body);
   // stringer and tail pad
-  const str = new THREE.Mesh(new THREE.BoxGeometry(L * 0.94, 0.004, 0.012), new THREE.MeshStandardMaterial({ color: '#b9a888', roughness: 0.6 }));
+  const str = new THREE.Mesh(new THREE.BoxGeometry(L * 0.94, 0.004, 0.012), new THREE.MeshStandardMaterial({ color: C.stringer, roughness: 0.6 }));
   str.position.set(0.01, T / 2 + 0.05 + 0.002, 0); board.add(str);
   const pad = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.012, 0.36), new THREE.MeshStandardMaterial({ color: C.pad, roughness: 0.9 }));
   pad.position.set(-L / 2 + 0.24, T / 2 + 0.055, 0); board.add(pad);
@@ -71,7 +73,7 @@ export function startBoard(canvas, opts = {}) {
   }
   const cross = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-3.6, 0, 0), new THREE.Vector3(3.6, 0, 0), new THREE.Vector3(0, 0, -3.6), new THREE.Vector3(0, 0, 3.6)]);
   water.add(new THREE.LineSegments(cross, new THREE.LineBasicMaterial({ color: C.grid, transparent: true, opacity: 0.6 })));
-  const shadow = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshBasicMaterial({ color: '#06140f', transparent: true, opacity: 0.26, depthWrite: false }));
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshBasicMaterial({ color: C.shadow, transparent: true, opacity: 0.26, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = -0.01; shadow.scale.set(1.12, 0.26, 1); shadow.renderOrder = -1; water.add(shadow);
   water.position.y = -0.24;
   scene.add(board);
@@ -100,7 +102,7 @@ export function startBoard(canvas, opts = {}) {
     const st = state(t);
     px += (tx - px) * 0.05; py += (ty - py) * 0.05;
     const p = opts.getProgress ? opts.getProgress() : 0;
-    const dist = W0 / H0 < 0.9 ? 5.6 : 4.3;
+    const dist = (W0 / H0 < 0.9 ? 5.6 : 4.3) * (opts.zoom || 1);
     camera.position.set(Math.sin(0.8 + px * 0.25) * dist, 1.55 + py * 0.3 + p * 1.1, Math.cos(0.8 + px * 0.25) * dist);
     camera.lookAt(0, 0.12 - p * 0.2, 0);
     e.set(st.roll * D2R * 1.15, st.yaw * D2R, st.pitch * D2R); board.quaternion.setFromEuler(e);
